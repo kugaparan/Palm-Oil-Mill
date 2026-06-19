@@ -1,0 +1,134 @@
+STANDARD OPERATING PROCEDURE — FFB RECEPTION & GRADING
+SOP No: POM-SOP-001 | Rev: 3 | Date: Jan 2024
+Department: Intake Yard | Approved by: Mill Manager
+
+═══════════════════════════════════════════════════════
+1. PURPOSE
+═══════════════════════════════════════════════════════
+To ensure consistent quality grading of Fresh Fruit Bunches (FFB)
+arriving at the mill intake yard, and to record accurate weights
+and quality data for each delivery lot.
+
+═══════════════════════════════════════════════════════
+2. SCOPE
+═══════════════════════════════════════════════════════
+Applies to all weighbridge operators, intake graders, and yard
+supervisors. Covers all FFB deliveries from own estates,
+smallholders, and third-party suppliers.
+
+═══════════════════════════════════════════════════════
+3. FFB QUALITY GRADES — MPOB Standard
+═══════════════════════════════════════════════════════
+
+RIPE (Grade A):
+  Definition : At least 5 loose fruitlets visible on bunch surface.
+  Oil Content: Maximum 20-23% (ideal processing window).
+  Target      : Minimum 70% of daily intake.
+  Action      : Accept and process normally.
+
+UNDERRIPE (Grade B):
+  Definition : Fewer than 5 loose fruitlets. Bunch still firm.
+  Oil Content: 15-18% (lower oil, higher unripe mesocarp).
+  Target      : Less than 10% of intake.
+  Action      : Accept but notify estate. Rush to sterilizer.
+  OER Impact  : Every 5% underripe = approx 0.5% OER drop.
+
+OVERRIPE:
+  Definition : Excessive fruitlet shedding. Bunch centre exposed.
+  FFA Risk   : FFA rises 1% per 24 hours after harvest at 30°C.
+  Target      : Less than 8% of intake.
+  Action      : Accept only if FFA < 3% on arrival test.
+               Process within 8 hours. Do not store overnight.
+
+EMPTY BUNCHES (Rotten/Wet):
+  Definition : No mesocarp remaining. Stalk black/brown.
+  Action      : REJECT at gate. Return to supplier.
+  Penalty     : Deduct from supplier's quality score.
+
+ABNORMAL / DISEASED:
+  Definition : Crown disease, Basal Stem Rot, or insect damage.
+  Action      : Separate lot. Consult agronomist before processing.
+
+═══════════════════════════════════════════════════════
+4. WEIGHING PROCEDURE
+═══════════════════════════════════════════════════════
+
+4.1 All lorries enter via Gate 1 and queue at Weighbridge A or B.
+4.2 Gross weight recorded with driver present. Printout issued.
+4.3 Lorry proceeds to tipping ramp. FFB unloaded into intake pit.
+4.4 Lorry returns to weighbridge for tare weight.
+4.5 Nett FFB = Gross Weight - Tare Weight.
+4.6 Lot number assigned: [YYYYMMDD]-[EstateCode]-[Sequential 3-digit].
+    Example: 20240915-EST001-027
+
+4.7 Temperature check on unloading:
+    Bunches > 40°C = possible spontaneous combustion or fermentation.
+    Do NOT store. Flag to supervisor. Rush to sterilizer.
+
+4.8 Moisture check (random sampling, 1 in 10 lorries):
+    Target moisture < 18%. Flag if > 22%.
+
+═══════════════════════════════════════════════════════
+5. QUALITY SCORE CALCULATION
+═══════════════════════════════════════════════════════
+
+Score = (Ripe% × 1.0) + (Overripe% × 0.7) + (Underripe% × 0.5)
+      + (Unripe% × 0.1) + (Empty% × 0.0)
+
+Interpretation:
+  Score ≥ 80  : Premium quality. Full payment rate.
+  Score 65-79 : Good quality. Standard payment rate.
+  Score 50-64 : Average. 5% deduction from supplier.
+  Score 40-49 : Poor. 10% deduction. Written warning to estate.
+  Score < 40  : REJECT. Return entire lorry to estate.
+
+═══════════════════════════════════════════════════════
+6. OER IMPACT OF FFB QUALITY
+═══════════════════════════════════════════════════════
+
+FFB quality is the SINGLE BIGGEST DRIVER of OER.
+Every 1% decrease in Ripe% → approximately 0.10% decrease in OER.
+
+Example:
+  Mill A: 75% ripe → OER ~21.5%
+  Mill B: 62% ripe → OER ~20.2%  (same equipment, 1.3% OER gap)
+
+At 600 MT/day, 1.3% OER gap = 7.8 MT CPO/day lost.
+At MYR 4,000/MT = MYR 31,200 revenue lost per day.
+
+High unripe FFB also:
+  - Activates lipase enzyme → FFA rises fast (CPO quality penalty)
+  - Requires longer sterilization → reduces throughput
+  - Produces more condensate → dilutes oil in clarifier
+
+═══════════════════════════════════════════════════════
+7. LOW OER ROOT CAUSE FROM INTAKE
+═══════════════════════════════════════════════════════
+
+If OER drops and FFB quality is suspected:
+  Step 1: Pull last 48h intake records. Sort by estate.
+  Step 2: Calculate average ripe% per estate.
+  Step 3: Any estate with ripe% < 60%: flag and investigate.
+  Step 4: Cross-check with time of harvest (>24h in field = worse).
+  Step 5: Send quality report to estate manager same day.
+  Step 6: Arrange joint inspection with agronomist within 48h.
+
+═══════════════════════════════════════════════════════
+8. ESTATE FEEDBACK & REPORTING
+═══════════════════════════════════════════════════════
+
+Daily quality summary sent to each estate by 5:00 PM.
+Fields: Date, Lorry Count, Total MT, Avg Ripe%, Quality Score.
+
+Escalation:
+  3 consecutive days Score < 55 → Written warning to Estate Manager.
+  5 consecutive days Score < 55 → Meeting with GM and supplier.
+  Score < 40 on any single day  → Immediate gate rejection until resolved.
+
+═══════════════════════════════════════════════════════
+9. RECORDS RETENTION
+═══════════════════════════════════════════════════════
+
+All intake records retained for minimum 5 years.
+Digital records backed up daily to mill server.
+Physical weighbridge tickets retained for 1 year.

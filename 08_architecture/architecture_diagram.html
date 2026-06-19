@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Palm Oil Mill Intelligence Platform — Architecture</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f1117;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    font-size: 22px;
+    color: #4fc3f7;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 13px;
+    color: #90a4ae;
+    margin-bottom: 24px;
+  }
+  .arch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    gap: 10px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  /* Layer labels */
+  .layer-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    background: rgba(255,255,255,0.04);
+    border-left: 3px solid;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 4px;
+    color: #fff;
+    grid-column: 1;
+  }
+  .layer-label.l1 { border-color: #26c6da; color: #26c6da; grid-row: 1; }
+  .layer-label.l2 { border-color: #66bb6a; color: #66bb6a; grid-row: 2; }
+  .layer-label.l3 { border-color: #ffa726; color: #ffa726; grid-row: 3; }
+  .layer-label.l4 { border-color: #ab47bc; color: #ab47bc; grid-row: 4; }
+  .layer-label.l5 { border-color: #ef5350; color: #ef5350; grid-row: 5; }
+
+  /* Card component */
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 12px 10px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  .card .icon { font-size: 24px; margin-bottom: 4px; }
+  .card .name { font-size: 12px; font-weight: 600; color: #fff; }
+  .card .desc { font-size: 10px; color: #90a4ae; margin-top: 3px; line-height: 1.4; }
+  .card .badge {
+    display: inline-block;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 10px;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* Layer 1 — Data Sources */
+  .row1 { grid-row: 1; }
+  .card.datasrc { border-color: #26c6da; }
+  .card.datasrc .badge { background: #26c6da22; color: #26c6da; border: 1px solid #26c6da44; }
+
+  /* Layer 2 — Data Platform */
+  .row2 { grid-row: 2; }
+  .card.platform { border-color: #66bb6a; }
+  .card.platform .badge { background: #66bb6a22; color: #66bb6a; border: 1px solid #66bb6a44; }
+
+  /* Layer 3 — AI/ML */
+  .row3 { grid-row: 3; }
+  .card.aiml { border-color: #ffa726; }
+  .card.aiml .badge { background: #ffa72622; color: #ffa726; border: 1px solid #ffa72644; }
+
+  /* Layer 4 — Integration */
+  .row4 { grid-row: 4; }
+  .card.integration { border-color: #ab47bc; }
+  .card.integration .badge { background: #ab47bc22; color: #ab47bc; border: 1px solid #ab47bc44; }
+
+  /* Layer 5 — Presentation */
+  .row5 { grid-row: 5; }
+  .card.presentation { border-color: #ef5350; }
+  .card.presentation .badge { background: #ef535022; color: #ef5350; border: 1px solid #ef535044; }
+
+  /* Flow arrows between layers */
+  .flow-row {
+    grid-column: 2 / 6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+  }
+  .flow-arrow {
+    font-size: 18px;
+    color: rgba(255,255,255,0.3);
+    flex: 1;
+    text-align: center;
+  }
+
+  /* Process flow strip at top */
+  .process-strip {
+    grid-column: 1 / 6;
+    display: flex;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 12px;
+    gap: 0;
+    margin-bottom: 4px;
+    align-items: center;
+    justify-content: center;
+  }
+  .process-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 10px;
+    flex: 1;
+  }
+  .process-node .pname { font-size: 10px; font-weight: 700; color: #fff; }
+  .process-node .pkpi  { font-size: 9px; color: #80cbc4; margin-top: 2px; }
+  .process-arrow {
+    color: rgba(255,255,255,0.3);
+    font-size: 18px;
+    margin: 0 2px;
+  }
+
+  /* Legend */
+  .legend {
+    grid-column: 1 / 6;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #90a4ae;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+
+  /* MCP highlight */
+  .mcp-banner {
+    grid-column: 1 / 6;
+    background: linear-gradient(90deg, #4a148c22, #6a1b9a33, #4a148c22);
+    border: 1px solid #ab47bc44;
+    border-radius: 8px;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #ce93d8;
+  }
+  .mcp-banner b { color: #e040fb; }
+</style>
+</head>
+<body>
+
+<h1>AI-Powered Palm Oil Mill Intelligence Platform</h1>
+<p class="subtitle">Complete Architecture — Process · Data · AI/ML · MCP · Dashboards</p>
+
+<div class="arch-grid">
+
+  <!-- Process Flow Strip -->
+  <div class="process-strip" style="grid-row:0; margin-bottom:12px;">
+    <div class="process-node">
+      <div style="font-size:18px">🌴</div>
+      <div class="pname">FFB Intake Yard</div>
+      <div class="pkpi">Quality Grading</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-node">
+      <div style="font-size:18px">🔥</div>
+      <div class="pname">Sterilizer</div>
+      <div class="pkpi">3-Peak Cycle</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-node">
+      <div style="font-size:18px">🛢️</div>
+      <div class="pname">Oil Room</div>
+      <div class="pkpi">OER ≥ 20%</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-node">
+      <div style="font-size:18px">🌰</div>
+      <div class="pname">Kernel Recovery</div>
+      <div class="pkpi">KER ≥ 4.5%</div>
+    </div>
+    <div class="process-arrow">→</div>
+    <div class="process-node">
+      <div style="font-size:18px">⚡</div>
+      <div class="pname">Boiler / Utilities</div>
+      <div class="pkpi">Efficiency ≥ 78%</div>
+    </div>
+  </div>
+
+  <!-- LAYER 1: DATA SOURCES -->
+  <div class="layer-label l1" style="grid-row:1;">DATA SOURCES</div>
+
+  <div class="card datasrc row1" style="grid-column:2;">
+    <div class="icon">⚖️</div>
+    <div class="name">Weighbridge / SCADA</div>
+    <div class="desc">FFB gross/tare weight, real-time process sensors, DCS historian</div>
+    <div class="badge">Live / Batch</div>
+  </div>
+
+  <div class="card datasrc row1" style="grid-column:3;">
+    <div class="icon">🧪</div>
+    <div class="name">Lab LIMS</div>
+    <div class="desc">FFA%, DOBI, M&I, kernel quality analysis — manual entry + auto</div>
+    <div class="badge">Batch</div>
+  </div>
+
+  <div class="card datasrc row1" style="grid-column:4;">
+    <div class="icon">📋</div>
+    <div class="name">Maintenance System</div>
+    <div class="desc">Work orders, downtime logs, vibration/temperature sensors</div>
+    <div class="badge">EAM/CMMS</div>
+  </div>
+
+  <div class="card datasrc row1" style="grid-column:5;">
+    <div class="icon">📊</div>
+    <div class="name">ERP / Finance</div>
+    <div class="desc">CPO price feeds, FFB purchase costs, labour, transport</div>
+    <div class="badge">SAP / Oracle</div>
+  </div>
+
+  <!-- LAYER 2: DATA PLATFORM -->
+  <div class="layer-label l2" style="grid-row:2;">DATA PLATFORM</div>
+
+  <div class="card platform row2" style="grid-column:2;">
+    <div class="icon">🗄️</div>
+    <div class="name">Star Schema Database</div>
+    <div class="desc">MySQL / SQLite with fact + dimension tables. 9 tables, 18K+ rows/year</div>
+    <div class="badge">schema.sql</div>
+  </div>
+
+  <div class="card platform row2" style="grid-column:3;">
+    <div class="icon">🐍</div>
+    <div class="name">Data Generator</div>
+    <div class="desc">365-day synthetic data with seasonality, autocorrelation, anomalies</div>
+    <div class="badge">generate_data.py</div>
+  </div>
+
+  <div class="card platform row2" style="grid-column:4;">
+    <div class="icon">📑</div>
+    <div class="name">PDF / SOP Documents</div>
+    <div class="desc">Plant manuals, operating procedures, troubleshooting guides (4 SOPs)</div>
+    <div class="badge">documents/</div>
+  </div>
+
+  <div class="card platform row2" style="grid-column:5;">
+    <div class="icon">📈</div>
+    <div class="name">Excel Reports</div>
+    <div class="desc">Shift logs, daily summaries, estate quality scorecards</div>
+    <div class="badge">reports/</div>
+  </div>
+
+  <!-- LAYER 3: AI/ML -->
+  <div class="layer-label l3" style="grid-row:3;">AI / ML LAYER</div>
+
+  <div class="card aiml row3" style="grid-column:2;">
+    <div class="icon">🎯</div>
+    <div class="name">OER Predictor</div>
+    <div class="desc">XGBoost regression. Features: FFB quality, sterilizer, season. MAE ±0.3%</div>
+    <div class="badge">xgboost</div>
+  </div>
+
+  <div class="card aiml row3" style="grid-column:3;">
+    <div class="icon">📉</div>
+    <div class="name">CPO Forecast</div>
+    <div class="desc">Prophet time-series. 30-day CPO production forecast with confidence bands</div>
+    <div class="badge">prophet</div>
+  </div>
+
+  <div class="card aiml row3" style="grid-column:4;">
+    <div class="icon">🚨</div>
+    <div class="name">Anomaly Detector</div>
+    <div class="desc">Isolation Forest on 8 parameters. Detects multi-variate process deviations</div>
+    <div class="badge">sklearn</div>
+  </div>
+
+  <div class="card aiml row3" style="grid-column:5;">
+    <div class="icon">🔧</div>
+    <div class="name">Predictive Maintenance</div>
+    <div class="desc">Random Forest classifier. 7-day failure horizon. Vibration + temp signals</div>
+    <div class="badge">random forest</div>
+  </div>
+
+  <!-- MCP BANNER -->
+  <div class="mcp-banner" style="grid-row:4; grid-column:1/6;">
+    <b>MCP LAYER</b> — Model Context Protocol Server connects ALL data sources and tools to Claude AI and Power BI
+    &nbsp;|&nbsp; Tools: query_database · get_kpi_summary · predict_oer · search_sop · list_anomalies · run_investigation
+  </div>
+
+  <!-- LAYER 4: INTEGRATION -->
+  <div class="layer-label l4" style="grid-row:5;">INTEGRATION</div>
+
+  <div class="card integration row5" style="grid-column:2; grid-row:5;">
+    <div class="icon">🤖</div>
+    <div class="name">RAG Chatbot</div>
+    <div class="desc">LangChain + ChromaDB + Claude/GPT-4. Ask questions about SOPs & procedures</div>
+    <div class="badge">rag_chatbot.py</div>
+  </div>
+
+  <div class="card integration row5" style="grid-column:3; grid-row:5;">
+    <div class="icon">🕵️</div>
+    <div class="name">Agentic AI</div>
+    <div class="desc">Multi-tool investigator. Diagnoses low OER, boiler faults, production drops</div>
+    <div class="badge">agentic_assistant.py</div>
+  </div>
+
+  <div class="card integration row5" style="grid-column:4; grid-row:5;">
+    <div class="icon">🔌</div>
+    <div class="name">MCP Server</div>
+    <div class="desc">FastMCP server. 7 tools. Connects Claude Desktop to all mill data sources</div>
+    <div class="badge">mcp_server.py</div>
+  </div>
+
+  <div class="card integration row5" style="grid-column:5; grid-row:5;">
+    <div class="icon">📬</div>
+    <div class="name">Report Engine</div>
+    <div class="desc">Auto-generates investigation reports, daily ops reports, anomaly alerts</div>
+    <div class="badge">reports/</div>
+  </div>
+
+  <!-- LAYER 5: PRESENTATION -->
+  <div class="layer-label l5" style="grid-row:6;">PRESENTATION</div>
+
+  <div class="card presentation" style="grid-column:2; grid-row:6;">
+    <div class="icon">📊</div>
+    <div class="name">Executive Dashboard</div>
+    <div class="desc">OER/KER trend, CPO production, revenue, availability KPI cards</div>
+    <div class="badge">Power BI</div>
+  </div>
+
+  <div class="card presentation" style="grid-column:3; grid-row:6;">
+    <div class="icon">🌿</div>
+    <div class="name">Yard + Oil Room</div>
+    <div class="desc">Estate quality heatmap, ripeness grades, OER waterfall, FFA trend</div>
+    <div class="badge">Power BI</div>
+  </div>
+
+  <div class="card presentation" style="grid-column:4; grid-row:6;">
+    <div class="icon">♨️</div>
+    <div class="name">Sterilizer + Boiler</div>
+    <div class="desc">Cycle time distribution, peak pressure trend, steam efficiency scatter</div>
+    <div class="badge">Power BI</div>
+  </div>
+
+  <div class="card presentation" style="grid-column:5; grid-row:6;">
+    <div class="icon">💰</div>
+    <div class="name">Financial Dashboard</div>
+    <div class="desc">P&L bridge, cost breakdown donut, OER vs margin scatter, CPO price trend</div>
+    <div class="badge">Power BI</div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend" style="grid-row:7; grid-column:1/6; margin-top:16px;">
+    <div class="legend-item">
+      <div class="legend-dot" style="border-color:#26c6da;"></div> Data Sources
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="border-color:#66bb6a;"></div> Data Platform
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="border-color:#ffa726;"></div> AI / ML Models
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="border-color:#ab47bc;"></div> MCP Integration Layer
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="border-color:#ef5350;"></div> Power BI Dashboards
+    </div>
+    <div class="legend-item" style="margin-left:20px; color:#4fc3f7;">
+      📁 See /palm_oil_platform/ for all source files
+    </div>
+  </div>
+
+</div>
+
+<!-- Tech Stack Footer -->
+<div style="max-width:1300px; margin:20px auto 0; display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+  <span style="background:#1e3a5f; border:1px solid #1976d2; color:#64b5f6; padding:3px 10px; border-radius:12px; font-size:11px;">Python 3.11</span>
+  <span style="background:#1a3a1a; border:1px solid #388e3c; color:#81c784; padding:3px 10px; border-radius:12px; font-size:11px;">SQLite / MySQL</span>
+  <span style="background:#3e2723; border:1px solid #6d4c41; color:#bcaaa4; padding:3px 10px; border-radius:12px; font-size:11px;">XGBoost</span>
+  <span style="background:#1a237e; border:1px solid #3949ab; color:#9fa8da; padding:3px 10px; border-radius:12px; font-size:11px;">scikit-learn</span>
+  <span style="background:#311b92; border:1px solid #7e57c2; color:#b39ddb; padding:3px 10px; border-radius:12px; font-size:11px;">Prophet</span>
+  <span style="background:#212121; border:1px solid #616161; color:#bdbdbd; padding:3px 10px; border-radius:12px; font-size:11px;">LangChain</span>
+  <span style="background:#1b5e20; border:1px solid #43a047; color:#a5d6a7; padding:3px 10px; border-radius:12px; font-size:11px;">ChromaDB</span>
+  <span style="background:#3e1a5f; border:1px solid #8e24aa; color:#ce93d8; padding:3px 10px; border-radius:12px; font-size:11px;">FastMCP</span>
+  <span style="background:#b71c1c22; border:1px solid #e53935; color:#ef9a9a; padding:3px 10px; border-radius:12px; font-size:11px;">Power BI + DAX</span>
+  <span style="background:#0d47a122; border:1px solid #1976d2; color:#90caf9; padding:3px 10px; border-radius:12px; font-size:11px;">Claude API (Anthropic)</span>
+</div>
+
+</body>
+</html>

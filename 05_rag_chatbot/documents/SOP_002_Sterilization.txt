@@ -1,0 +1,156 @@
+STANDARD OPERATING PROCEDURE — STERILIZATION
+SOP No: POM-SOP-002 | Rev: 5 | Date: Jan 2024
+Department: Processing | Approved by: Production Manager
+
+═══════════════════════════════════════════════════════
+1. PURPOSE
+═══════════════════════════════════════════════════════
+Define the correct sterilization cycle parameters to:
+  (a) Deactivate lipase enzyme — prevents FFA formation
+  (b) Soften fruitlets for efficient stripping
+  (c) Condition nuts for cracking
+  (d) Remove moisture from fibre for boiler fuel quality
+
+═══════════════════════════════════════════════════════
+2. BACKGROUND — WHY STERILIZATION MATTERS
+═══════════════════════════════════════════════════════
+
+Raw FFB contains LIPASE enzyme in the mesocarp.
+Within 24 hours of cutting, lipase breaks down:
+  Triglycerides → Free Fatty Acids (FFA) + Glycerol
+
+High FFA in CPO = price penalty from buyer.
+Target: FFA < 5%. Premium: FFA < 3.5%.
+
+Sterilization at 135-145°C deactivates lipase in 20-25 minutes.
+It also:
+  - Loosens fruitlets from bunch (easier stripping, less losses)
+  - Softens mesocarp for pressing (better oil yield)
+  - Loosens nut from fibre (better kernel recovery)
+  - Reduces moisture in fibre (improves burning in boiler)
+
+═══════════════════════════════════════════════════════
+3. STANDARD 3-PEAK STERILIZATION CYCLE
+═══════════════════════════════════════════════════════
+
+Target total cycle time: 85-95 minutes.
+Maximum cage loading: 45 MT FFB per vessel.
+Do not overload — poor steam penetration if > 47 MT.
+
+PHASE 1 — LOADING & SEALING (0-5 min)
+  Load filled cages into vessel using capstan.
+  Close door and secure all locking bolts (minimum 8 bolts).
+  Verify: door seal intact, no steam visible around seal.
+  Open inlet valve slowly.
+
+PHASE 2 — DEAERATION (5-20 min)
+  PURPOSE: Remove all air from vessel.
+  CRITICAL STEP — most operators rush this, causing cold spots.
+
+  Procedure:
+    Open condensate drain valve fully.
+    Admit steam slowly until pressure reaches 0.3 bar.
+    Air and steam mixture vents through drain — visible as white/blue steam.
+    Continue until drain shows pure white steam (no blue tinge).
+    This takes 10-15 minutes. Do NOT skip.
+
+  Why this matters:
+    Air is a poor conductor of heat. Air pockets cause COLD SPOTS.
+    Cold spots = bunches not properly sterilized = lipase not deactivated.
+    Result: FFA spike 24-48 hours later. OER drops.
+    One improperly deaerated vessel can affect 2 days of FFA readings.
+
+PHASE 3 — PEAK 1 (20-40 min)
+  Close drain valve. Admit steam to 1.5 bar (128°C).
+  Hold at 1.5 bar for 10 minutes minimum.
+  Then open drain — release condensate fully (30-60 seconds).
+  Purpose: begins softening, flushes initial sap and condensate.
+  First condensate is acidic — must be removed before Peak 2.
+
+PHASE 4 — PEAK 2 (40-65 min)
+  Close drain. Admit steam to 2.0 bar (134°C).
+  Hold at 2.0 bar for 10 minutes minimum.
+  Open drain — second condensate drainage (30-45 seconds).
+  Purpose: continues softening, more condensate removal.
+
+PHASE 5 — PEAK 3 (65-85 min)
+  Close drain. Admit steam to 2.8-3.0 bar (141-143°C).
+  Hold at 2.8 bar for 20 minutes minimum. This is the critical peak.
+  Do NOT shorten Peak 3 — this is where enzyme deactivation completes.
+  Target: vessel internal temperature must reach 135°C minimum.
+
+PHASE 6 — EXHAUST (85-95 min)
+  Close inlet valve.
+  Open exhaust valve slowly — do not open suddenly (water hammer risk).
+  Exhaust for 5-10 minutes until pressure gauge reads ZERO.
+  SAFETY: Verify pressure = 0 bar before touching door bolts.
+  Open door slowly, standing clear of steam release.
+
+═══════════════════════════════════════════════════════
+4. OPERATING TARGETS
+═══════════════════════════════════════════════════════
+
+  Peak 3 Pressure   : 2.8 - 3.0 bar      (minimum 2.6 bar)
+  Max Temperature   : 140 - 145°C
+  Cycle Duration    : 85 - 95 minutes     (flag if < 80 or > 110)
+  Steam Consumption : 250 - 300 kg/MT FFB (flag if > 350)
+  Condensate Volume : 10 - 15% of FFB loaded
+
+═══════════════════════════════════════════════════════
+5. COMMON PROBLEMS & SOLUTIONS
+═══════════════════════════════════════════════════════
+
+PROBLEM: OER drops after sterilization
+  Possible causes:
+    a) Insufficient deaeration → cold spots in vessel
+       Check: cycle chart shows steam admission before drainage complete
+       Fix: extend deaeration to 15 minutes, verify drain shows pure steam
+
+    b) Low Peak 3 pressure (< 2.6 bar)
+       Check: pressure gauge calibration. Check steam supply pressure.
+       Fix: recalibrate gauge. Check main steam header pressure (should be 28+ bar).
+
+    c) Short holding time at Peak 3 (< 15 minutes)
+       Check: chart recorder or DCS log for cycle timing.
+       Fix: retrain operators. Lock cycle programme in PLC if available.
+
+    d) Overloaded vessel
+       Check: weighbridge records for cage loading.
+       Fix: Maximum 45 MT per vessel. Redistribute to 3 vessels.
+
+PROBLEM: High FFA after sterilization
+  Possible causes:
+    a) Long queue before sterilization (FFB waiting > 6 hours in tropical heat)
+       Fix: Prioritise old lots. FIFO loading strictly enforced.
+
+    b) Condensate not fully drained between peaks
+       Fix: Verify drain valve is fully open. Clean strainer on drain line.
+
+    c) Vessel door seal leaking
+       Check: steam visible around door during pressurisation.
+       Fix: Replace door seal. Seal life typically 3-6 months.
+
+PROBLEM: High steam consumption (> 350 kg/MT FFB)
+  Check: steam pipe insulation condition. Any visible condensate dripping.
+  Check: trap valves — if open continuously, steam is bypassing.
+  Fix: repair insulation. Replace failed steam traps.
+
+═══════════════════════════════════════════════════════
+6. SAFETY REQUIREMENTS
+═══════════════════════════════════════════════════════
+
+NEVER open vessel door while pressure > 0 bar.
+NEVER stand directly in front of door during door opening.
+Maintain 10-metre exclusion zone during pressurisation.
+Conduct monthly vessel pressure relief valve test.
+Annual vessel inspection per DOSH (Dept of Occupational Safety & Health).
+Report any cracking sounds or unusual vibration to supervisor immediately.
+
+═══════════════════════════════════════════════════════
+7. RECORDS
+═══════════════════════════════════════════════════════
+
+Log every cycle: vessel number, cycle number, start time, end time,
+peak pressures achieved, FFB loaded (MT), operator ID.
+Retain cycle charts for minimum 3 years.
+Flag any aborted cycles in maintenance log.

@@ -1,0 +1,232 @@
+STANDARD OPERATING PROCEDURE — OER INVESTIGATION PROTOCOL
+SOP No: POM-SOP-003 | Rev: 4 | Date: Jan 2024
+Department: Production / Process Engineering | Approved by: Mill Manager
+
+═══════════════════════════════════════════════════════
+1. PURPOSE
+═══════════════════════════════════════════════════════
+Provide a structured root-cause investigation methodology when
+Oil Extraction Rate (OER) falls below acceptable thresholds,
+ensuring fast corrective action and preventing revenue loss.
+
+═══════════════════════════════════════════════════════
+2. OER DEFINITIONS & TARGETS
+═══════════════════════════════════════════════════════
+
+OER (%) = (CPO Produced MT / FFB Processed MT) × 100
+
+Targets:
+  World-class mill  : OER ≥ 22%
+  Industry standard : OER ≥ 20%
+  Minimum acceptable: OER ≥ 18.5%
+  Alarm threshold   : OER < 18% (immediate investigation)
+  Critical threshold: OER < 17% (escalate to GM same day)
+
+Financial impact at 600 MT/day capacity:
+  1% OER drop = 6 MT less CPO per day
+  At MYR 4,000/MT CPO = MYR 24,000 revenue loss per day
+  Annual: MYR 8.76 million per 1% sustained OER gap
+
+═══════════════════════════════════════════════════════
+3. INVESTIGATION TRIGGER
+═══════════════════════════════════════════════════════
+
+Trigger an OER investigation when ANY of the following occur:
+  (a) Daily OER drops more than 1.5% below the 7-day rolling average
+  (b) OER falls below 18% on any shift or daily report
+  (c) Two consecutive days below 19%
+  (d) OER < 18% with FFA > 4% simultaneously (double alarm)
+
+Do NOT wait for month-end reports. Investigate same shift.
+
+═══════════════════════════════════════════════════════
+4. THE OER LOSS TREE
+═══════════════════════════════════════════════════════
+
+Total OER Loss = Intake Loss + Sterilizer Loss + Press Loss
+               + Clarifier Loss + Sludge Loss
+
+INTAKE LOSSES (controllable at source — estate level)
+├── Low ripeness FFB
+│   Effect : Mesocarp oil not fully developed
+│   Signal : Avg ripe% < 65% in intake records
+│   Typical loss: 0.5-1.5% OER per 10% ripe% drop
+│
+├── Overripe/damaged FFB
+│   Effect : High initial FFA, poor pressing
+│   Signal : FFA > 4% on arrival. Overripe% > 8%.
+│
+└── Long field queue (> 24 hours since cutting)
+    Effect : Lipase begins FFA breakdown in field
+    Signal : Harvest date vs delivery date gap > 1 day
+
+STERILIZER LOSSES (controllable at sterilizer station)
+├── Poor deaeration → cold spots → incomplete lipase kill
+│   Signal : Deaeration < 10 min in cycle chart
+│   Test   : Check FFA rise 24-48h after suspect batch
+│
+├── Low Peak 3 pressure (< 2.6 bar)
+│   Signal : Cycle chart shows Peak 3 < 2.8 bar
+│   Effect : Fruitlets not fully loosened → stripping loss
+│
+├── Short cycle duration (< 80 minutes total)
+│   Signal : Cycle chart end time - start time < 80 min
+│   Effect : Incomplete softening → press oil loss
+│
+└── Overloaded cages (> 47 MT per vessel)
+    Signal : Weighbridge records show > 47 MT loaded
+    Effect : Steam cannot penetrate bundle centre
+
+PRESS LOSSES (controllable at pressing station)
+├── High press oil loss (> 6% in pressed fibre)
+│   Signal : Lab test on fibre sample > 6% oil on wet basis
+│   Causes : Worn press worms, incorrect dilution, high throughput
+│
+├── Under-diluted press feed (screw press)
+│   Target : Dilution water 10-15% of FFB throughput
+│   Effect : High viscosity → oil trapped in fibre
+│
+└── Worn press cage / worms
+    Signal : Fibre test consistently above target for 3+ days
+    Fix    : Schedule press maintenance. Replace cage bars.
+
+CLARIFIER LOSSES
+├── High sludge underflow oil (> 1.5% on wet basis)
+│   Signal : Lab test on underflow > target
+│   Causes : High fibre carryover, high clay content in FFB water
+│
+├── Incorrect clarifier temperature (< 85°C)
+│   Signal : Temperature log shows < 85°C during processing
+│   Effect : Oil-water separation inefficient, oil carried to sludge
+│   Target : Maintain 85-90°C continuously
+│
+├── High sand/clay in crude oil from poor water source
+│   Check  : Inspect water source, increase centrifuge speed
+│
+└── Blocked or overflowing straining screen
+    Fix    : Clean screens every 4 hours during processing
+
+═══════════════════════════════════════════════════════
+5. STEP-BY-STEP INVESTIGATION PROCEDURE
+═══════════════════════════════════════════════════════
+
+STEP 1 — CONFIRM THE ALERT (5 minutes)
+  Pull production report for flagged shift/day.
+  Verify OER calculation: CPO produced ÷ FFB processed × 100.
+  Check if OER loss is in production or in reporting/weighing error.
+  Rule out: weighbridge error, tank level misread, meter fault.
+
+STEP 2 — CHECK FFB QUALITY (15 minutes)
+  Pull intake records for last 48 hours.
+  Calculate: average ripe%, overripe%, underripe% by estate.
+  Flag any estate with ripe% < 60%.
+  Check harvest date vs arrival date for all lots.
+  Expected OER from FFB quality:
+    OER_expected = 15.0 + (ripe_pct - 65) × 0.10
+
+  If OER_actual < OER_expected − 1.0%: loss is DOWNSTREAM of intake.
+  If OER_actual ≈ OER_expected: loss is from FFB quality itself.
+
+STEP 3 — CHECK STERILIZER PERFORMANCE (15 minutes)
+  Pull all cycle charts for flagged period.
+  Check for each vessel:
+    □ Deaeration time ≥ 10 min? (ideally 12-15 min)
+    □ Peak 3 pressure ≥ 2.8 bar?
+    □ Peak 3 hold time ≥ 20 min?
+    □ Total cycle time 85-95 min?
+    □ Cage loading ≤ 45 MT?
+
+  If ANY cycle fails: flag that vessel's production as suspect.
+  Request FFA test on CPO from that vessel's output window.
+
+STEP 4 — CHECK PRESS STATION (20 minutes)
+  Collect pressed fibre sample from each press.
+  Oil content in fibre target: < 5.5% on wet basis (< 8% on dry basis).
+  If fibre oil > 6% wet basis: press is the loss point.
+    Sub-causes:
+      a) Dilution water too low → increase to 15%
+      b) Throughput too high → reduce FFB feed rate by 10%
+      c) Press worm worn → schedule maintenance
+
+STEP 5 — CHECK CLARIFIER (15 minutes)
+  Measure clarifier temperature. Target: 85-90°C.
+  If < 85°C: increase steam injection. Check steam trap.
+  Collect sludge underflow sample.
+    Target: < 1.5% oil on wet basis.
+  Check decanter/centrifuge for unusual vibration or noise.
+  Check underflow sludge tank level — overflow causes losses.
+
+STEP 6 — COMPILE FINDINGS (10 minutes)
+  Use table below to estimate contribution of each loss source:
+
+  | Loss Source      | OER Impact | Confirmed? | Root Cause |
+  |------------------|------------|------------|------------|
+  | FFB quality      |            |            |            |
+  | Sterilizer       |            |            |            |
+  | Press fibre loss |            |            |            |
+  | Clarifier temp   |            |            |            |
+  | Sludge loss      |            |            |            |
+  | TOTAL            |            |            |            |
+
+STEP 7 — IMMEDIATE CORRECTIVE ACTIONS
+  FFB quality:   Notify estate. FIFO enforcement. Sort overripe lots.
+  Sterilizer:    Extend deaeration. Recalibrate pressure gauge.
+  Press:         Adjust dilution. Reduce feed rate. Schedule maintenance.
+  Clarifier:     Restore temperature. Clean screens. Check centrifuge.
+
+STEP 8 — DOCUMENT & REPORT
+  Complete OER Investigation Form (Form POM-003-A).
+  Submit to Mill Manager within 4 hours of investigation start.
+  Log corrective actions in maintenance system.
+  Follow up: verify OER recovers within 24 hours of corrections.
+
+═══════════════════════════════════════════════════════
+6. OER BENCHMARKS BY SEASON
+═══════════════════════════════════════════════════════
+
+Peak season (Sep-Nov):
+  OER typically higher due to ripe, heavy bunches.
+  Target: ≥ 21.5%
+  Risk: overloading — do not process > design capacity.
+
+Off-peak (Jan-Mar):
+  OER naturally lower due to thinner mesocarp.
+  Target: ≥ 19.5%
+  Do NOT compare off-peak to peak-season OER without adjustment.
+
+Adjustment factor: subtract 0.5-1.0% from target during off-peak.
+
+═══════════════════════════════════════════════════════
+7. FFA AND OER RELATIONSHIP
+═══════════════════════════════════════════════════════
+
+High FFA does not directly reduce OER volume, BUT:
+  - Buyer penalty: FFA > 5% → price deduction MYR 50-200/MT
+  - High FFA CPO = lower DOBI (Deterioration of Bleachability Index)
+  - Both OER and FFA problems often share same root cause:
+    poor sterilization or low ripeness FFB
+
+If OER is normal but FFA > 4%:
+  - Focus investigation on sterilizer deaeration and cycle parameters
+  - Check field-to-mill transit time (> 24 hours = FFA risk)
+  - Check overripe FFB percentage — overripe FFA rises 1%/24h at 30°C
+
+═══════════════════════════════════════════════════════
+8. ESCALATION MATRIX
+═══════════════════════════════════════════════════════
+
+OER 18-19% for 1 day    : Investigate. Report to Shift Supervisor.
+OER < 18% for 1 day     : Investigate. Report to Mill Manager.
+OER < 18% for 2 days    : Escalate to GM. External lab sample.
+OER < 17% any day       : Stop and inspect all equipment. GM notified.
+OER < 15%               : Possible major equipment failure. Check press
+                          and sterilizer integrity. Safety check.
+
+═══════════════════════════════════════════════════════
+9. RECORDS
+═══════════════════════════════════════════════════════
+
+Retain all OER investigation forms for 3 years.
+Cross-link investigation form to maintenance work orders.
+Monthly OER trend report submitted to management by 5th of month.
+Annual benchmarking against MPOB industry average.

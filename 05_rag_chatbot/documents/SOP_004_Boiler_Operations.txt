@@ -1,0 +1,283 @@
+STANDARD OPERATING PROCEDURE — BOILER OPERATIONS & EFFICIENCY
+SOP No: POM-SOP-004 | Rev: 6 | Date: Jan 2024
+Department: Engineering / Utilities | Approved by: Chief Engineer
+
+═══════════════════════════════════════════════════════
+1. PURPOSE
+═══════════════════════════════════════════════════════
+Define operating procedures for palm oil mill boilers to ensure:
+  (a) Safe and reliable steam generation
+  (b) Efficient fuel combustion (fibre + shell)
+  (c) Minimum steam losses (traps, blowdown, insulation)
+  (d) Regulatory compliance (DOSH pressure vessel requirements)
+
+═══════════════════════════════════════════════════════
+2. BOILER OVERVIEW — PALM OIL MILL CONTEXT
+═══════════════════════════════════════════════════════
+
+A palm oil mill is SELF-SUFFICIENT in energy.
+The mill burns its own by-products (fibre and shell) to generate steam.
+
+Fuel sources:
+  Mesocarp fibre  : 65-70% of boiler fuel (pressed fibre from screw press)
+  Palm kernel shell: 30-35% of boiler fuel (by-product of nut cracking)
+
+Steam uses in mill:
+  - Sterilizers   : 40-45% of total steam (direct injection)
+  - Turbine        : 35-40% (drives generators for electricity)
+  - Process heat   : 15-20% (clarifier, dryer, kernel dryer)
+
+Target: mill should EXPORT 100-150 kWh electricity per MT FFB processed.
+If importing electricity from grid → boiler or turbine problem.
+
+═══════════════════════════════════════════════════════
+3. BOILER OPERATING PARAMETERS
+═══════════════════════════════════════════════════════
+
+STEAM PRESSURE
+  Main header target  : 28-32 bar (operating range)
+  Maximum working pressure: 35 bar (safety valve set point)
+  Minimum acceptable  : 25 bar (below this, sterilizers underperform)
+  Alarm: < 25 bar or > 33 bar
+
+STEAM TEMPERATURE (if superheated)
+  Target      : 350-380°C (superheated)
+  Saturated steam: 235°C at 30 bar
+  Note        : Some mills run saturated steam only — check design spec.
+
+BOILER EFFICIENCY
+  Target      : ≥ 75% thermal efficiency
+  Good        : 78-82%
+  Alarm       : < 70% (investigate fuel quality, excess air, heat losses)
+  Formula:
+    Efficiency = (Steam Energy Output / Fuel Energy Input) × 100
+    Simplified: Steam produced (kg) / Fuel consumed (kg)
+    Benchmark : 2.8 - 3.2 kg steam per kg fuel (fibre+shell mix)
+
+FEED WATER
+  Temperature : 80-90°C (deaerator operating temperature)
+  Hardness    : < 5 ppm CaCO3 equivalent (treated water)
+  pH          : 8.5 - 9.5
+  TDS (Total Dissolved Solids): < 3,000 ppm in boiler water
+
+COMBUSTION AIR
+  Excess air  : 20-30% (O2 in flue gas: 3-5%)
+  CO in flue  : < 200 ppm (high CO = incomplete combustion)
+  Flue gas temperature: 200-250°C at stack (higher = heat loss)
+
+═══════════════════════════════════════════════════════
+4. STEAM PER TON FFB — KEY EFFICIENCY METRIC
+═══════════════════════════════════════════════════════
+
+Steam/ton FFB (kg steam per MT FFB processed)
+
+  Target      : 450-550 kg steam per MT FFB
+  Acceptable  : up to 600 kg/MT FFB
+  Alarm       : > 650 kg/MT FFB (investigate losses)
+  Critical    : > 750 kg/MT FFB (major steam loss — immediate action)
+
+Causes of high steam consumption (> 650 kg/MT FFB):
+  1. Steam trap failures (trap stuck open = steam bypasses to condensate)
+  2. Poor pipe insulation (bare pipes radiate heat to atmosphere)
+  3. Sterilizer door seal leaks
+  4. Long idle periods with steam header pressurised
+  5. Condensate recovery failure (cold condensate requires more heat)
+
+Causes of low steam consumption (< 400 kg/MT FFB):
+  1. Pressure gauge fault (reading high when actual is low)
+  2. Sterilizer underloaded (fewer cycles than expected)
+  3. Steam meter fault — check calibration quarterly
+
+═══════════════════════════════════════════════════════
+5. DAILY BOILER STARTUP PROCEDURE
+═══════════════════════════════════════════════════════
+
+PRE-START CHECKLIST (30 minutes before firing)
+  □ Check boiler water level — glass gauge 50-75% visible
+  □ Check feed water tank level (deaerator) — minimum 60%
+  □ Verify all safety valves are not gagged or blocked
+  □ Check pressure gauge — zero when cold
+  □ Inspect furnace — no unburned fuel accumulation
+  □ Check induced draft fan — no unusual vibration
+  □ Check forced draft fan — bearing temperature normal
+  □ Verify condensate return line open (not isolated)
+
+COLD START SEQUENCE
+  Step 1 : Open all vents. Fill boiler to ¾ level with treated water.
+  Step 2 : Light pilot burner first. Introduce primary fuel slowly.
+           Do NOT flood furnace — risk of explosion.
+  Step 3 : Slowly raise pressure. Do not rush cold start:
+           0 → 5 bar : 30 minutes minimum
+           5 → 15 bar: 20 minutes minimum
+           15 → 28 bar: 15 minutes minimum
+           Reason: rapid heating causes thermal stress, tube failures.
+  Step 4 : When pressure reaches 28 bar, open steam header valve slowly.
+  Step 5 : Verify all operating parameters within targets.
+
+HOT RESTART (after brief shutdown < 4 hours)
+  Pressure will still be 10-20 bar.
+  Open feedwater supply — check level.
+  Re-ignite. Raise to 28 bar over 15-20 minutes.
+  Open header valve when stable at 28 bar.
+
+═══════════════════════════════════════════════════════
+6. FUEL MANAGEMENT — FIBRE AND SHELL
+═══════════════════════════════════════════════════════
+
+FIBRE QUALITY TARGETS
+  Moisture content : 35-40% (from press)
+  If moisture > 45%: steam generation drops, smoke increases
+  Calorific value   : ~7-9 GJ/tonne dry basis
+
+  If fibre is wet (moisture > 45%):
+    Cause  : Press not removing enough moisture
+    Or     : Sterilizer condensate not draining fully
+    Fix    : Check press dilution water. Check sterilizer drain valves.
+    Impact : Need to blend more dry shell to maintain combustion.
+
+SHELL QUALITY TARGETS
+  Moisture   : < 15% (kernel dryer exit)
+  Calorific value: ~17-19 GJ/tonne dry basis (higher than fibre)
+  Shell is the "premium fuel" — do not waste.
+
+FUEL RATIO
+  Normal   : 65% fibre / 35% shell by weight
+  If fibre wet: increase shell ratio to 50/50
+  Minimum shell: 25% (cannot sustain combustion on fibre alone)
+
+FUEL STORAGE
+  Fibre bin capacity: typically 200-400 MT (2-4 hours buffer)
+  Shell silo         : typically 100-200 MT
+  Do NOT allow fibre bin to sit full for > 24 hours — spontaneous combustion.
+  Monitor fibre bin temperature. > 60°C = aerate or use fuel immediately.
+
+═══════════════════════════════════════════════════════
+7. BOILER BLOWDOWN PROCEDURE
+═══════════════════════════════════════════════════════
+
+PURPOSE: Remove accumulated dissolved solids (TDS) from boiler water.
+Blowdown frequency: every 4-8 hours, or when TDS > 3,000 ppm.
+
+SURFACE BLOWDOWN (continuous):
+  Open surface blowdown valve 5-10% continuously.
+  Removes dissolved solids floating at water surface.
+  Target: maintain TDS 1,500-2,500 ppm in boiler water.
+
+BOTTOM BLOWDOWN (periodic):
+  Fully open bottom blowdown valve for 15-30 seconds.
+  Removes sludge and sediment at bottom of boiler drum.
+  Do maximum 3 times per shift unless TDS is very high.
+  CAUTION: causes temporary water level drop — watch level gauge.
+
+WARNING: Excessive blowdown = steam energy loss + feedwater waste.
+  Calculate blowdown rate: Blowdown % = TDS_feedwater / (TDS_boiler - TDS_feedwater) × 100
+  Target blowdown rate: 2-5% of steam output.
+
+═══════════════════════════════════════════════════════
+8. STEAM TRAP MAINTENANCE
+═══════════════════════════════════════════════════════
+
+Steam traps remove condensate while holding back steam.
+A failed OPEN trap = live steam going to condensate drain = huge loss.
+A failed CLOSED trap = waterlogging in pipes = water hammer = pipe failure.
+
+TESTING FREQUENCY: Monthly on all critical traps.
+
+TEST METHOD 1 — Temperature gun:
+  Upstream of trap: should be hot (steam temperature at line pressure)
+  Downstream: should be cooler than upstream.
+  If downstream is same temperature as upstream: trap failed open (blowing steam).
+
+TEST METHOD 2 — Sight glass / test valve:
+  Briefly open downstream test valve.
+  Should see intermittent flash steam + condensate (pulsing).
+  Continuous steam = failed open. No discharge = failed closed.
+
+STEAM TRAP LOCATIONS IN MILL (check all monthly):
+  - Sterilizer supply lines (x4 per sterilizer)
+  - Main steam header drain pots (every 30m)
+  - Turbine steam chest drain
+  - Clarifier coil steam supply
+  - Kernel dryer steam coil
+
+═══════════════════════════════════════════════════════
+9. COMMON BOILER PROBLEMS & SOLUTIONS
+═══════════════════════════════════════════════════════
+
+PROBLEM: Boiler efficiency dropping (< 70%)
+  Possible causes:
+    a) Wet fibre fuel — check fibre moisture. Check press performance.
+    b) Excess air too high — adjust air damper. Measure O2 in flue.
+    c) Tube fouling (soot on fire side) — schedule tube blowing.
+    d) Scale on water side — check water TDS. Schedule chemical cleaning.
+    e) High flue gas temperature (> 280°C) — indicates fouled tubes.
+    Fix: boil-out or mechanical tube cleaning during next shutdown.
+
+PROBLEM: Steam pressure unstable (fluctuating ±5 bar)
+  Possible causes:
+    a) Fuel feed rate inconsistent — check conveyor belt speed.
+    b) Excess steam demand from sterilizers — check sterilizer cycle alignment.
+    c) Feedwater pump cavitating — check deaerator level and pump inlet.
+    d) Air leak in furnace — cold air dilutes combustion, reduces heat.
+
+PROBLEM: High steam consumption per MT FFB (> 650 kg/MT)
+  Check trap survey. Check all steam lines for condensate dripping from insulation.
+  Check sterilizer door seals (visible steam leaks).
+  Check turbine gland seals.
+  Calculate condensate return ratio:
+    Target: ≥ 70% of steam output should return as condensate.
+    If < 50%: condensate is being lost, heat energy lost.
+
+PROBLEM: Black smoke from stack
+  Cause : Incomplete combustion (too much fuel, not enough air)
+  Fix   : Increase forced draft fan speed. Reduce fuel feed rate.
+  Note  : Short burst of black smoke on startup = normal.
+  Persistent black smoke: DOSH air quality violation risk.
+
+PROBLEM: Water level low alarm
+  IMMEDIATE: Open feedwater supply valve. Check feedwater pump operation.
+  If level drops to low-low alarm: TRIP boiler immediately.
+  NEVER fire a boiler with low water — catastrophic failure risk.
+  Post-incident: inspect tubes for overheating damage before restart.
+
+═══════════════════════════════════════════════════════
+10. SAFETY REQUIREMENTS
+═══════════════════════════════════════════════════════
+
+ABSOLUTE RULES:
+  NEVER fire boiler with water below minimum level gauge.
+  NEVER gag or block safety relief valves for any reason.
+  NEVER exceed maximum working pressure.
+  NEVER leave boiler unattended during cold start.
+
+REQUIRED INSPECTIONS:
+  Daily   : Water level, pressure, temperature, flue gas colour
+  Weekly  : Steam trap survey (critical traps), feedwater pH/TDS
+  Monthly : Full trap survey, safety valve lift test, blowdown valve test
+  Annual  : DOSH pressure vessel inspection (Certificate of Fitness)
+            Internal boiler inspection (mandatory for insurance)
+
+EMERGENCY SHUTDOWN:
+  Trigger: low-low water level, abnormal sound (water hammer, banging),
+           pressure exceeding safety valve set point, tube rupture (white steam cloud).
+  Action : Trip fuel supply. Close steam outlet valve. Open vent.
+           Do NOT open drain while under pressure.
+           Evacuate 20-metre exclusion zone.
+           Notify DOSH within 24 hours of any pressure vessel incident.
+
+PPCE (Pressure Piping and Compressed Equipment) requirements:
+  Boiler operator must hold valid DOSH Boilerman Certificate (Grade 1 or 2).
+  Log all pressure readings at minimum hourly.
+  Annual DOSH renewal of Certificate of Fitness mandatory.
+
+═══════════════════════════════════════════════════════
+11. RECORDS
+═══════════════════════════════════════════════════════
+
+Hourly log: pressure, temperature, water level, flue gas reading.
+Fuel consumption: weigh or estimate daily (fibre + shell separately).
+Blowdown log: time, duration, TDS before/after.
+Steam trap survey results: monthly, with remedial actions.
+Maintenance log: tube cleaning, refractory repairs, valve replacements.
+DOSH inspection certificate: displayed in boiler house at all times.
+All records retained minimum 5 years.
